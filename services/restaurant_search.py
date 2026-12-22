@@ -121,5 +121,17 @@ for restaurant in restaurants:
     if restaurant["cuisine"] == "Indian":
         print("-----------------------")
         print("Restaurant Name: ",restaurant["restaurant_name"])
-        print(f"Location: {restaurant["city"]},{restaurant["state"]}")
+        print(f"Location: {restaurant["city"]}, {restaurant["state"]}")
         print("Rating: ",restaurant["rating"])
+
+
+# Filter restaurants by City and State
+print("Indian Restaurants in Dallas, TX")
+for restaurant in restaurants:
+    if restaurant["cuisine"] == "Indian" and restaurant["city"] == customer_city and restaurant["state"] == customer_state:
+        print("-----------------------")
+        print("Restaurant Name: ",restaurant["restaurant_name"])
+        print(f"Location: {restaurant["city"]}, {restaurant["state"]}")
+        print("Rating: ",restaurant["rating"])
+
+# Filter Restaurants by Distance

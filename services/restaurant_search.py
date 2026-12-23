@@ -100,8 +100,14 @@ for restaurant in restaurants:
 
 
 # A customer opens our application and wants to find Indian restaurants within five miles of their location. We need to collect city, state radius
-customer_city = input("Enter your city: ")
-customer_state = input("Enter your state: ")
+customer_city = input("Enter your city: ").strip()
+customer_state = input("Enter your state: ").strip().upper()
+if not customer_city:
+    print("Please enter a city.")
+elif not customer_state:
+    print("Please enter a state.")
+elif len(customer_state) == 2:
+
 search_radius = float(input("Enter search radius in miles: "))
 
 print("Your Search Preferences")
@@ -126,12 +132,48 @@ for restaurant in restaurants:
 
 
 # Filter restaurants by City and State
-print("Indian Restaurants in Dallas, TX")
+print("Indian Restaurants within 2.0 miles in Dallas, TX")
 for restaurant in restaurants:
-    if restaurant["cuisine"] == "Indian" and restaurant["city"] == customer_city and restaurant["state"] == customer_state:
+    if restaurant["cuisine"] == "Indian" and restaurant["city"] == customer_city and restaurant["state"] == customer_state and restaurant["distance"] <= search_radius:
         print("-----------------------")
         print("Restaurant Name: ",restaurant["restaurant_name"])
         print(f"Location: {restaurant["city"]}, {restaurant["state"]}")
         print("Rating: ",restaurant["rating"])
+        print(f"Distance: {restaurant["distance"]} miles")
 
-# Filter Restaurants by Distance
+# searching for restaurants for any number of customers
+def search_restaurants(restaurants, customer_city, customer_state, search_radius):
+    filtered_restaurants = [] # To store restaurants that satisfy the customer's search requirements.
+    for restaurant in restaurants:
+        if restaurant["cuisine"] == "Indian" and restaurant["city"] == customer_city and restaurant["state"] == customer_state and restaurant["distance"] <= search_radius:
+            filtered_restaurants.append(restaurant)
+    return filtered_restaurants
+
+customer_city = input("Enter your city: ")
+customer_state = input("Enter your state: ")
+
+try:
+    search_radius = float(input("Enter search radius in miles: "))
+    
+except ValueError:
+    print("Please enter a valid number.")
+
+else:
+    if search_radius > 0:
+        results = search_restaurants(
+            restaurants,
+            customer_city,
+            customer_state,
+            search_radius
+        )
+        print(f"Indian Restaurants within {search_radius} miles in {customer_city}, {customer_state}")
+
+
+for restaurant in results:
+    print("Restaurant Name: ",restaurant["restaurant_name"])
+    print(f"Location: {restaurant["city"]}, {restaurant["state"]}")
+    print("Rating: ",restaurant["rating"])
+    print(f"Distance: {restaurant["distance"]} miles")
+    print("-----------------------")
+else:
+    print("Search radius must be greater than zero.")
